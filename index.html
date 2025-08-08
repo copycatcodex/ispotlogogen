@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Esports Mascot — Template Form</title>
+  <style>
+    :root{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    body{display:flex;gap:24px;padding:24px;background:#f5f2e6;color:#222}
+    form{width:420px;background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    label{display:block;font-weight:600;margin-top:12px;font-size:13px}
+    input[type=text], textarea, select{width:100%;padding:8px;border-radius:6px;border:1px solid #ddd;margin-top:6px}
+    .row{display:flex;gap:8px}
+    .half{flex:1}
+    .preview{flex:1;min-width:360px;background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.04);display:flex;flex-direction:column}
+    .canvas{flex:1;display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(180deg,#f8f7f2,#fff)}
+    button{margin-top:12px;padding:10px 12px;border-radius:8px;border:0;background:#0b6bf0;color:#fff;cursor:pointer}
+    .small{font-size:12px;color:#666;margin-top:6px}
+    .prompt{white-space:pre-wrap;background:#111;color:#fff;padding:10px;border-radius:8px;margin-top:10px}
+  </style>
+</head>
+<body>
+  <form id="mascotForm">
+    <h3>Template: Esports Mascot — [NAMA HEWAN]</h3>
+
+    <label for="name">Nama Hewan</label>
+    <input id="name" type="text" placeholder="Contoh: Serigala, Naga, Elang" value="[NAMA HEWAN]" />
+
+    <label for="expression">Deskripsi Ekspresi</label>
+    <input id="expression" type="text" placeholder="Contoh: an aggressive snarl" value="[DESKRIPSI EKSPRESI]" />
+
+    <label for="faceDetail">Detail Wajah</label>
+    <input id="faceDetail" type="text" placeholder="Contoh: bared teeth, sharp horns" value="[DETAIL WAJAH]" />
+
+    <label for="eyeColor">Warna Mata</label>
+    <input id="eyeColor" type="text" placeholder="Contoh: glowing red" value="[WARNA MATA]" />
+
+    <div class="row">
+      <div class="half">
+        <label for="mainColor">Warna Utama Hewan</label>
+        <input id="mainColor" type="color" value="#4b6cb7" />
+      </div>
+      <div class="half">
+        <label for="secondaryColor">Warna Kedua Hewan</label>
+        <input id="secondaryColor" type="color" value="#9ad3c1" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="half">
+        <label for="featureColor">Warna Fitur Khas</label>
+        <input id="featureColor" type="color" value="#ffd166" />
+      </div>
+      <div class="half">
+        <label for="noseColor">Warna Hidung/Paruh</label>
+        <input id="noseColor" type="color" value="#222222" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="half">
+        <label for="innerMouth">Warna Bagian Dalam Mulut</label>
+        <input id="innerMouth" type="color" value="#8b2e2e" />
+      </div>
+      <div class="half">
+        <label for="fangColor">Warna Gigi/Tanduk</label>
+        <input id="fangColor" type="color" value="#ffffff" />
+      </div>
+    </div>
+
+    <label for="backgroundColor">Warna Latar Belakang</label>
+    <input id="backgroundColor" type="color" value="#efe6d6" />
+
+    <label for="notes">Catatan Tambahan (opsional)</label>
+    <textarea id="notes" rows="3" placeholder="Contoh: tambahkan outline tebal, efek glow di mata">Put any extra details here...</textarea>
+
+    <button type="button" id="generateBtn">Generate Prompt + Preview</button>
+
+    <div class="small">Prompt hasil template akan muncul di bawah — salin untuk digunakan pada generator atau designer.</div>
+    <div id="prompt" class="prompt">A graphic vector illustration of a ferocious, symmetrical [NAMA HEWAN] head, centered, front-facing... (klik Generate)</div>
+
+    <button type="button" id="downloadSVG">Download SVG</button>
+  </form>
+
+  <div class="preview">
+    <h4>Live Preview</h4>
+    <div class="canvas" id="svgContainer">
+      <!-- SVG will be injected here -->
+      <svg id="previewSVG" width="320" height="320" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <rect id="bgRect" x="0" y="0" width="320" height="320" fill="#efe6d6" rx="16" />
+        <!-- simplified symmetrical mascot head for preview only -->
+        <g id="mascot" transform="translate(160,160)">
+          <g id="left" transform="scale(-1,1)">
+            <path id="shapeL" d="M-40,-10 C-60,-60 -10,-120 30,-110 C60,-105 70,-40 50,-10 C30,30 10,60 -10,68 C-30,60 -10,30 -10,0" fill="#4b6cb7" stroke="#222" stroke-width="2"/>
+          </g>
+          <use href="#shapeL" transform="scale(1,1)"/>
+          <!-- eyes -->
+          <ellipse id="eyeL" cx="-18" cy="-20" rx="8" ry="5" fill="#ff0000" />
+          <ellipse id="eyeR" cx="18" cy="-20" rx="8" ry="5" fill="#ff0000" />
+          <!-- mouth/teeth -->
+          <path id="mouth" d="M-20,6 C-10,18 10,18 20,6" fill="#8b2e2e" />
+          <path id="fangL" d="M-6,6 L-10,18 L-2,12 Z" fill="#fff" />
+          <path id="fangR" d="M6,6 L10,18 L2,12 Z" fill="#fff" />
+        </g>
+      </svg>
+    </div>
+    <div class="small">Preview sederhana: ini bukan vektor akhir tapi membantu visualisasi warna dan komposisi.</div>
+  </div>
+
+<script>
+  const qs = id => document.getElementById(id);
+  const fields = ['name','expression','faceDetail','eyeColor','mainColor','secondaryColor','featureColor','noseColor','innerMouth','fangColor','backgroundColor','notes'];
+
+  function buildPrompt(){
+    const name = qs('name').value || '[NAMA HEWAN]';
+    const expr = qs('expression').value || '[DESKRIPSI EKSPRESI]';
+    const face = qs('faceDetail').value || '[DETAIL WAJAH]';
+    const eye = qs('eyeColor').value || '[WARNA MATA]';
+    const main = qs('mainColor').value || '[WARNA UTAMA HEWAN]';
+    const second = qs('secondaryColor').value || '[WARNA KEDUA HEWAN]';
+    const feat = qs('featureColor').value || '[WARNA UNTUK FITUR KHAS]';
+    const nose = qs('noseColor').value || '[WARNA HIDUNG/PARUH]';
+    const inner = qs('innerMouth').value || '[WARNA BAGIAN DALAM MULUT]';
+    const fang = qs('fangColor').value || '[WARNA TADING/GIGI/TANDUK]';
+    const bg = qs('backgroundColor').value || '[WARNA LATAR BELAKANG]';
+    const notes = qs('notes').value || '';
+
+    return `A graphic vector illustration of a ferocious, symmetrical ${name} head, centered, front-facing. The style is a modern esports mascot logo, with clean, sharp lines and dynamic, hard shading. The ${name} has ${expr}, with ${face}, and intense, glowing ${eye} eyes.\n\nColor Palette:\n- Main fur/scales/feathers: ${main}.\n- Secondary/accent colors (for muzzle, underbelly, etc.): ${second}.\n- Distinctive features (for mane, stripes, crest, etc.): ${feat}.\n- Nose/Beak: ${nose}.\n- Inner mouth: ${inner}.\n- Fangs/Teeth/Horns: ${fang}.\n\nBackground: ${bg}.\n\n${notes}`;
+  }
+
+  function updatePreview(){
+    const svg = qs('previewSVG');
+    qs('bgRect').setAttribute('fill', qs('backgroundColor').value);
+    qs('shapeL').setAttribute('fill', qs('mainColor').value);
+    qs('shapeL').setAttribute('stroke', qs('featureColor').value);
+    qs('eyeL').setAttribute('fill', qs('eyeColor').value);
+    qs('eyeR').setAttribute('fill', qs('eyeColor').value);
+    qs('mouth').setAttribute('fill', qs('innerMouth').value);
+    qs('fangL').setAttribute('fill', qs('fangColor').value);
+    qs('fangR').setAttribute('fill', qs('fangColor').value);
+  }
+
+  // wire up
+  fields.forEach(f => qs(f).addEventListener('input', updatePreview));
+
+  qs('generateBtn').addEventListener('click', ()=>{
+    const p = buildPrompt();
+    qs('prompt').textContent = p;
+    updatePreview();
+  });
+
+  qs('downloadSVG').addEventListener('click', ()=>{
+    const svg = qs('previewSVG');
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svg);
+    const blob = new Blob([source], {type: 'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `${qs('name').value || 'mascot'}.svg`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // initial preview
+  updatePreview();
+</script>
+</body>
+</html>
